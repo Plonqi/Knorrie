@@ -1,6 +1,6 @@
 /* Knorrie service worker
    Verhoog VERSION bij elke release, dan krijgen gebruikers de update-melding. */
-const VERSION = 'v46';
+const VERSION = 'v47';
 const SHELL_CACHE = `spaarvarken-shell-${VERSION}`;
 
 const SHELL = [

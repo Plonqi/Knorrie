@@ -2703,6 +2703,50 @@
     @keyframes showFade { from { opacity: 0; } }
     body.galaxy-on .piggy-btn, body.galaxy-on .pig-arena .pig-orbit, body.galaxy-on .speech-bubble, body.galaxy-on .toast-wrap { visibility: hidden; }
 
+    /* --- Intro bij het opstarten --- */
+    .intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 200; overflow: hidden; cursor: pointer; touch-action: none;
+      -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; color: #fff; text-align: center;
+      animation: introBail 0s 8s forwards; }   /* mocht het script haperen, dan blijft de app toch bereikbaar */
+    @keyframes introBail { to { visibility: hidden; } }
+    .intro-bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, #c0397e 0%, #6b1d5c 42%, #240a2e 100%); transition: opacity 0.55s ease; }
+    .intro-rays { position: absolute; left: 50%; top: 44%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; border-radius: 50%; opacity: 0;
+      background: repeating-conic-gradient(rgba(255, 214, 240, 0.13) 0 7deg, transparent 7deg 20deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 46%); mask-image: radial-gradient(circle, #000 0%, transparent 46%); }
+    .intro.is-playing .intro-rays { animation: introRaysIn 0.7s ease 0.1s forwards, raysTurn 24s linear infinite; }
+    @keyframes introRaysIn { to { opacity: 1; } }
+    .intro-pig { position: absolute; transform-origin: 0 0; }
+    .intro-pig .intro-pop { transform-origin: 50% 95%; }
+    .intro-pig .piggy-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .intro.is-playing .intro-pop { animation: introPop 0.75s cubic-bezier(0.3, 0.7, 0.3, 1) 0.05s both; }
+    @keyframes introPop { 0% { transform: translateY(70vh) scale(0.7, 1.35); } 52% { transform: translateY(-5%) scale(0.94, 1.08); } 70% { transform: translateY(0) scale(1.14, 0.84); } 86% { transform: scale(0.96, 1.04); } 100% { transform: none; } }
+    .intro.is-fed .intro-pop { animation: introGulp 0.6s ease both; }
+    @keyframes introGulp { 18% { transform: scale(1.18, 0.8); } 48% { transform: translateY(-7%) scale(0.91, 1.11); } 74% { transform: scale(1.05, 0.95); } }
+    .intro-coin { position: absolute; border-radius: 50%; opacity: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #b45309;
+      background: radial-gradient(circle at 35% 28%, #fff6c2, #fcd34d 45%, #d97706); box-shadow: inset 0 0 0 3px #f59e0b, 0 0 26px rgba(253, 224, 71, 0.75); }
+    .intro.is-playing .intro-coin { animation: introCoin 0.65s cubic-bezier(0.55, 0, 0.9, 0.6) 0.65s both; }
+    @keyframes introCoin { 0% { opacity: 1; transform: translateY(-60vh) rotateY(0); } 82% { opacity: 1; transform: translateY(0) rotateY(900deg) scale(1); } 100% { opacity: 0; transform: translateY(40%) rotateY(1080deg) scale(0.5, 0.1); } }
+    .intro-burst { position: absolute; width: 0; height: 0; transition: opacity 0.25s ease; }
+    .intro-burst i { position: absolute; left: 0; top: 0; font-style: normal; line-height: 1; opacity: 0; animation: introBit 1.15s cubic-bezier(0.15, 0.7, 0.4, 1) both; }
+    @keyframes introBit { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1) rotate(var(--r)); } }
+    .intro-burst s { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fde68a; opacity: 0; animation: introRing 0.8s ease-out both; }
+    @keyframes introRing { from { opacity: 0.95; transform: scale(0.2); } to { opacity: 0; transform: scale(5); } }
+    .intro-text { position: absolute; left: 0; right: 0; padding: 0 16px; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+    .intro-name { margin: 0; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+    .intro-name b { display: inline-block; font-weight: 800; text-shadow: 0 3px 0 rgba(219, 39, 119, 0.7), 0 8px 22px rgba(20, 0, 30, 0.55); }
+    .intro.is-playing .intro-name b { animation: introLetter 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    @keyframes introLetter { from { opacity: 0; transform: translateY(46px) scale(0.2) rotate(-25deg); } }
+    .intro-tag { margin: 8px 0 0; font-size: 1.05rem; font-weight: 700; color: #ffd6ec; }
+    .intro.is-playing .intro-tag { animation: showFade 0.5s ease 1.95s both; }
+    .intro.is-leaving { pointer-events: none; }
+    .intro.is-leaving .intro-bg, .intro.is-leaving .intro-text, .intro.is-leaving .intro-burst, .intro.is-leaving .intro-coin { opacity: 0; }
+    .intro.is-leaving .intro-coin { animation: none; }
+    .intro.is-leaving .intro-text { transform: translateY(18px); }
+    .intro.is-leaving .intro-pig { transition: transform 0.6s cubic-bezier(0.6, 0, 0.25, 1); }
+    .intro.is-calm { animation: showFade 0.3s ease both, introBail 0s 8s forwards; }
+    .intro.is-calm.is-leaving { opacity: 0; transition: opacity 0.4s ease; animation: none; }
+    body.intro-on .piggy-btn { visibility: hidden; }
+
     /* --- Zuinige stand: wat eindeloos beweegt staat stil, en geen glasvervaging ---
        Een nieuwe eindeloze animatie hoort ook in deze lijst. */
     html[data-eco="on"] .blob,
@@ -2720,6 +2764,7 @@
     html[data-eco="on"] .pig-orbit s,
     html[data-eco="on"] .pig-orbit b,
     html[data-eco="on"] .goal-fill::after,
+    html[data-eco="on"] .intro-rays,
     html[data-eco="on"] .chart-halo { animation-play-state: paused !important; }
     html[data-eco="on"] *,
     html[data-eco="on"] *::before,
@@ -2732,6 +2777,9 @@
   </style>
 </head>
 <body>
+  <!-- Intro: staat meteen klaar zodat de app niet eerst even opflitst; de rest bouwt het script -->
+  <div class="intro" id="intro" aria-hidden="true"><div class="intro-bg"><div class="intro-rays"></div></div></div>
+
   <!-- Animated luminous liquid background -->
   <div class="bg-mesh" aria-hidden="true">
     <div class="blob blob-1"></div>
@@ -8343,8 +8391,105 @@
       }
       fireworks();
 
-      // Knorrie ploft bij het opstarten het scherm in
-      PigRig.drop();
+      /* Intro: Knorrie ploft in beeld, slikt een muntje, zijn naam springt tevoorschijn
+         en daarna vliegt hij naar zijn plek. Tik om over te slaan. */
+      function playIntro(done) {
+        const box = document.getElementById('intro');
+        // Niemand die kijkt: meteen door
+        if (!box || document.hidden) { if (box) box.remove(); done(false); return; }
+        const still = calm() || state.settings.eco;
+        const name = (state.settings.pigName || '').trim() || 'Knorrie';
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const size = Math.min(w * 0.68, h * 0.4, 320);
+        const tall = size * 220 / 260;
+        const left = (w - size) / 2;
+        const top = h * 0.44 - tall / 2;
+        box.insertAdjacentHTML('beforeend',
+          `<div class="intro-pig"><div class="intro-pop">${pigMarkup('i_', PigRig.mood(), still ? 'happy' : 'wow')}</div></div>
+           <div class="intro-coin">€</div><div class="intro-burst"></div>
+           <div class="intro-text"><p class="intro-name"></p><p class="intro-tag"></p></div>`);
+        const q = (sel) => box.querySelector(sel);
+        const pig = q('.intro-pig');
+        Object.assign(pig.style, { left: `${left}px`, top: `${top}px`, width: `${size}px` });
+        // Recht vooruit, zonder de sprong of blik waar de echte Knorrie in zit
+        ['Root', 'Face', 'Eyes', 'Snout', 'EarL', 'EarR', 'ArmL', 'ArmR', 'Belly', 'PileTilt', 'Slot', 'Crown', 'Gloss', 'Shadow']
+          .forEach((n) => q(`#i_pig${n}`).removeAttribute('transform'));
+        q('#i_pigRig').classList.remove('is-blinking', 'is-fed');
+
+        const coin = size * 0.2;
+        Object.assign(q('.intro-coin').style, {
+          left: `${w / 2 - coin / 2}px`, top: `${top + tall * 0.25 - coin * 0.8}px`,
+          width: `${coin}px`, height: `${coin}px`, fontSize: `${coin * 0.55}px`,
+        });
+        q('.intro-coin').textContent = formatCents(0).replace(/[\d.,\s]/g, '').slice(-1) || '★';
+        Object.assign(q('.intro-burst').style, { left: `${w / 2}px`, top: `${top + tall * 0.25}px` });
+
+        const title = q('.intro-name');
+        const chars = [...name];
+        chars.forEach((ch, i) => {
+          const b = document.createElement('b');
+          b.textContent = ch === ' ' ? '\u00a0' : ch;
+          b.style.animationDelay = `${(1.4 + i * Math.min(0.07, 0.6 / chars.length)).toFixed(3)}s`;
+          title.appendChild(b);
+        });
+        title.style.fontSize = `${Math.min(64, w * 0.15, (w - 48) / (chars.length * 0.72))}px`;
+        q('.intro-tag').textContent = detectLang() === 'en' ? 'Your piggy bank' : 'Jouw spaarvarken';
+        q('.intro-text').style.top = `${top + tall + 24}px`;
+
+        document.body.classList.add('intro-on');
+        box.classList.add(still ? 'is-calm' : 'is-playing');
+
+        const timers = [];
+        const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+        const expr = (e) => q('#i_pigRig').setAttribute('data-expr', e);
+        let leaving = false;
+        function end() {
+          document.body.classList.remove('intro-on');
+          box.remove();
+          done(!still);
+        }
+        function leave() {
+          if (leaving) return;
+          leaving = true;
+          timers.forEach(clearTimeout);
+          expr('happy');
+          box.classList.remove('is-fed');
+          // Naar de echte Knorrie vliegen, als die in beeld is
+          const real = document.getElementById('piggySvg').getBoundingClientRect();
+          const home = document.getElementById('screen-home').classList.contains('active');
+          if (!still && home && real.width) {
+            const now = q('.intro-pig .piggy-svg').getBoundingClientRect();
+            q('.intro-pop').style.animation = 'none';
+            const from = pig.getBoundingClientRect();
+            pig.style.transform = `translate(${now.left - from.left}px, ${now.top - from.top}px) scale(${now.width / size})`;
+            void pig.offsetWidth;
+            box.classList.add('is-leaving');
+            pig.style.transform = `translate(${real.left - left}px, ${real.top - top}px) scale(${real.width / size})`;
+          } else {
+            box.classList.add('is-leaving');
+            if (!still) pig.style.opacity = '0';
+          }
+          setTimeout(end, still ? 420 : 640);
+        }
+        box.addEventListener('click', leave);
+
+        if (still) { at(1100, leave); return; }
+        at(1180, () => {
+          box.classList.add('is-fed');
+          expr('love');
+          const bits = ['🪙', '💖', '✨', '🪙', '⭐'];
+          let html = '<s></s>';
+          for (let i = 0; i < 26; i++) {
+            const a = (i / 26) * Math.PI * 2 + rand(-0.15, 0.15);
+            const d = rand(size * 0.5, size * 1.05);
+            html += `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--r:${rand(-90, 90).toFixed(0)}deg;font-size:${rand(14, 28).toFixed(0)}px;animation-delay:${rand(0, 0.08).toFixed(2)}s">${bits[i % bits.length]}</i>`;
+          }
+          q('.intro-burst').innerHTML = html;
+        });
+        at(1950, () => expr('happy'));
+        at(2900, leave);
+      }
 
       // Eerste bezoek: Knorrie stelt zich zelf voor in plaats van de gewone begroeting
       const WELCOME_SEEN_KEY = 'spaarvarken_welcome_seen_v1';
@@ -8389,6 +8534,9 @@
         PigRig.wave(1700);
       };
       const installAsk = document.getElementById('installModal');
+      playIntro((flewIn) => {
+      // Zonder vlucht ploft Knorrie gewoon het scherm in
+      if (!flewIn) PigRig.drop();
       if (installAsk.classList.contains('open')) {
         const closed = new MutationObserver(() => {
           if (installAsk.classList.contains('open')) return;
@@ -8398,8 +8546,9 @@
         closed.observe(installAsk, { attributes: true, attributeFilter: ['class'] });
       } else {
         if (firstVisit) startHelloCheer();
-        setTimeout(greet, 650);
+        setTimeout(greet, flewIn ? 250 : 650);
       }
+      });
 
       function introduceKnorrie() {
         const isEn = detectLang() === 'en';
