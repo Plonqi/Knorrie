@@ -1,0 +1,20 @@
+# Maakt bij elke nieuwe versie een GitHub Release met de APK, zodat GitHub de downloads telt.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [versie.json, Knorrie.apk, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          versie=$(jq -er .versionName versie.json)
+          gh release view "v$versie" >/dev/null 2>&1 ||
+            gh release create "v$versie" Knorrie.apk --title "Knorrie $versie" --notes "Knorrie $versie voor Android."
