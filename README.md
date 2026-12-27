@@ -12,7 +12,7 @@ Knorrie is van de maker en is niet open source. Je mag de app gebruiken, maar ni
 
 ## Installeren op Android
 
-1. Open [`Knorrie.apk`](https://plonqi.github.io/Knorrie/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
+1. Open [`Knorrie.apk`](https://github.com/Plonqi/Knorrie/releases/latest/download/Knorrie.apk) op je telefoon (Android 8 of nieuwer).
 2. Tik op het gedownloade bestand en sta installeren uit deze bron toe.
 
 De app werkt ook zonder internet. Met wifi of mobiel internet zoekt hij naar een nieuwe versie en haalt die op; installeren bevestig je zelf. Je spaargeld staat alleen op je telefoon, behalve als je zelf synchroniseren aanzet.
